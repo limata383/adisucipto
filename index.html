@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Kuliah Bahasa Indonesia</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    .app-wrapper {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    /* Animated gradient background */
+    .gradient-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(-45deg, #4F46E5 0%, #7C3AED 25%, #2563EB 50%, #3B82F6 75%, #60A5FA 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    /* Floating shapes decoration */
+    .floating-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .shape {
+      position: absolute;
+      opacity: 0.08;
+      border-radius: 50%;
+    }
+    
+    .shape1 {
+      width: 400px;
+      height: 400px;
+      top: 5%;
+      left: 5%;
+      background: white;
+      animation: float 25s ease-in-out infinite;
+    }
+    
+    .shape2 {
+      width: 250px;
+      height: 250px;
+      top: 50%;
+      right: 10%;
+      background: white;
+      animation: float 20s ease-in-out infinite reverse;
+    }
+    
+    .shape3 {
+      width: 180px;
+      height: 180px;
+      bottom: 15%;
+      left: 15%;
+      background: white;
+      animation: float 22s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-40px) rotate(180deg); }
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+    }
+    
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      animation: fadeInDown 0.8s ease;
+    }
+    
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.8s ease 0.2s backwards;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.5rem;
+      font-weight: 300;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+      animation: fadeInUp 0.8s ease 0.4s backwards;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Welcome Card */
+    .welcome-card {
+      max-width: 900px;
+      margin: 0 auto 4rem;
+      padding: 3rem;
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      animation: fadeInUp 0.8s ease 0.6s backwards;
+    }
+    
+    .welcome-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .welcome-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .welcome-text {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      opacity: 0.95;
+    }
+    
+    /* Content Section */
+    .content-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .section-subtitle {
+      font-size: 1.125rem;
+      opacity: 0.85;
+    }
+    
+    /* Meeting Grid */
+    .meeting-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    
+    .meeting-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease backwards;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .meeting-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .meeting-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    
+    .meeting-card:hover::before {
+      opacity: 1;
+    }
+    
+    .meeting-number-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .meeting-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+      flex-grow: 1;
+    }
+    
+    .meeting-arrow {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.4s ease;
+    }
+    
+    .meeting-card:hover .meeting-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 2rem;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .modal-content {
+      width: 100%;
+      max-width: 900px;
+      border-radius: 24px;
+      padding: 3rem;
+      position: relative;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: modalSlideUp 0.4s ease;
+      margin: auto;
+    }
+    
+    @keyframes modalSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-weight: 300;
+    }
+    
+    .modal-close:hover {
+      transform: rotate(90deg);
+    }
+    
+    .modal-header {
+      margin-bottom: 2rem;
+    }
+    
+    .modal-badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    
+    .modal-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    
+    .modal-section {
+      margin-bottom: 2.5rem;
+    }
+    
+    .modal-description {
+      font-size: 1.125rem;
+      line-height: 1.9;
+      text-align: justify;
+    }
+    
+    /* Footer */
+    .footer-section {
+      padding: 3rem 2rem;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    
+    .footer-text {
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.25rem;
+      }
+      
+      .welcome-card {
+        padding: 2rem;
+      }
+      
+      .meeting-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .modal-content {
+        padding: 2rem;
+      }
+      
+      .modal-title {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .modal-description {
+        font-size: 1rem;
+      }
+    }
+    
+    /* Animation delays for cards */
+    .meeting-card:nth-child(1) { animation-delay: 0.1s; }
+    .meeting-card:nth-child(2) { animation-delay: 0.2s; }
+    .meeting-card:nth-child(3) { animation-delay: 0.3s; }
+    .meeting-card:nth-child(4) { animation-delay: 0.4s; }
+    .meeting-card:nth-child(5) { animation-delay: 0.5s; }
+    .meeting-card:nth-child(6) { animation-delay: 0.6s; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper h-full">
+   <div class="gradient-bg" id="gradientBg"></div>
+   <div class="floating-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+   </div>
+   <main>
+    <section class="hero-section">
+     <div class="hero-badge" id="heroBadge">
+      📚 E-Learning Platform
+     </div>
+     <h1 class="hero-title" id="heroTitle">Bahasa Indonesia</h1>
+     <p class="hero-subtitle" id="heroSubtitle">Materi Perkuliahan 14 Pertemuan</p>
+    </section>
+    <section style="padding: 0 2rem;">
+     <div class="welcome-card" id="welcomeCard">
+      <div class="welcome-icon">
+       👋
+      </div>
+      <h2 class="welcome-title" id="welcomeTitle">Selamat Datang</h2>
+      <p class="welcome-text" id="welcomeText">Website ini menyajikan materi perkuliahan Bahasa Indonesia yang disusun secara sistematis untuk 14 pertemuan. Klik pada setiap kartu pertemuan untuk melihat detail materi pembelajaran.</p>
+     </div>
+    </section>
+    <section class="content-section">
+     <div class="section-header">
+      <h2 class="section-title" id="sectionTitle">Daftar Pertemuan</h2>
+      <p class="section-subtitle" id="sectionSubtitle">Pilih pertemuan untuk melihat detail materi</p>
+     </div>
+     <div class="meeting-grid" id="meetingGrid"></div>
+    </section>
+   </main>
+   <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content" id="modalContent"><button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+     <div class="modal-header">
+      <div class="modal-badge" id="modalBadge"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+     </div>
+     <div id="modalBody"></div>
+    </div>
+   </div>
+   <footer class="footer-section">
+    <p class="footer-text" id="footerText">© 2025 Adi Sucipto (231011401042) - Teknik Informatika. Website ini Dibuat untuk UAS matakuliah Pemrograman1.</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      gradient_start: "#4F46E5",
+      gradient_end: "#7C3AED",
+      card_background: "rgba(255, 255, 255, 0.2)",
+      text_primary: "#ffffff",
+      text_secondary: "rgba(255, 255, 255, 0.95)",
+      course_title: "Bahasa Indonesia",
+      course_subtitle: "Materi Perkuliahan 14 Pertemuan",
+      welcome_title: "Selamat Datang",
+      welcome_text: "website ini menyajikan materi perkuliahan Bahasa Indonesia yang disusun secara sistematis untuk 14 pertemuan. Klik pada setiap kartu pertemuan untuk melihat detail materi pembelajaran.",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    const meetings = [
+      {
+        number: 1,
+        title: "Kedudukan dan Fungsi Bahasa Indonesia dalam Kehidupan Akademik",
+        description: "Pada pertemuan ini mahasiswa diperkenalkan pada kedudukan bahasa Indonesia sebagai bahasa nasional dan bahasa negara yang memiliki legitimasi hukum dalam sistem ketatanegaraan Indonesia. Bahasa Indonesia tidak hanya berfungsi sebagai alat komunikasi, tetapi juga sebagai sarana berpikir, penghela ilmu pengetahuan, dan pembentuk budaya akademik. Dalam konteks perguruan tinggi, bahasa Indonesia berperan penting dalam pengembangan ilmu, penulisan karya ilmiah, serta komunikasi akademik formal. Mahasiswa diarahkan untuk memahami bahwa penguasaan bahasa Indonesia yang baik mencerminkan sikap ilmiah, profesionalisme, dan tanggung jawab intelektual."
+      },
+      {
+        number: 2,
+        title: "Ragam Bahasa Indonesia dan Karakteristik Bahasa Ilmiah",
+        description: "Pertemuan ini membahas konsep ragam bahasa yang muncul akibat perbedaan situasi, tujuan, media, dan pengguna bahasa. Fokus utama diarahkan pada bahasa ilmiah sebagai ragam bahasa formal yang digunakan dalam kegiatan akademik. Bahasa ilmiah memiliki ciri objektif, logis, sistematis, dan bebas dari unsur emosional. Mahasiswa mempelajari perbedaan bahasa ilmiah dengan bahasa sehari-hari, bahasa jurnalistik, dan bahasa sastra, serta memahami pentingnya konsistensi dan ketepatan dalam penggunaan bahasa akademik."
+      },
+      {
+        number: 3,
+        title: "Ejaan Bahasa Indonesia (EBI) sebagai Landasan Penulisan Akademik",
+        description: "Pada pertemuan ini mahasiswa mempelajari Ejaan Bahasa Indonesia (EBI) sebagai standar resmi dalam penulisan bahasa Indonesia. Materi mencakup penggunaan huruf kapital, huruf miring, tanda baca, penulisan kata berimbuhan, kata depan, singkatan, dan akronim. EBI berfungsi menjaga kejelasan, ketepatan, dan keseragaman makna dalam teks akademik. Kesalahan ejaan dipahami sebagai kesalahan mendasar yang dapat menurunkan kualitas dan kredibilitas karya ilmiah."
+      },
+      {
+        number: 4,
+        title: "Kata Baku, Tidak Baku, dan Terminologi Ilmiah",
+        description: "Pertemuan ini membahas pentingnya penggunaan kata baku dalam karya ilmiah. Mahasiswa mempelajari perbedaan kata baku dan tidak baku, serta dampak kesalahan penggunaan kata terhadap makna dan profesionalitas tulisan. Selain itu, dibahas pula proses pembentukan istilah ilmiah, penyerapan istilah asing, dan prinsip konsistensi terminologi. Pemanfaatan Kamus Besar Bahasa Indonesia (KBBI) dan pedoman istilah ilmiah menjadi bagian penting dari pembelajaran."
+      },
+      {
+        number: 5,
+        title: "Diksi Akademik dan Ketepatan Makna",
+        description: "Diksi merupakan aspek krusial dalam penulisan akademik karena berkaitan langsung dengan ketepatan penyampaian gagasan. Pertemuan ini membahas pemilihan kata yang sesuai konteks, makna denotatif dan konotatif, serta penggunaan sinonim secara tepat. Mahasiswa diajarkan menghindari kata bermakna ganda, kata mubazir, dan ungkapan subjektif. Tujuan utama pembelajaran adalah menghasilkan tulisan yang jelas, objektif, dan efisien secara kebahasaan."
+      },
+      {
+        number: 6,
+        title: "Kalimat Efektif dalam Wacana Ilmiah",
+        description: "Pada pertemuan ini mahasiswa mempelajari prinsip-prinsip kalimat efektif, yaitu kesatuan, kepaduan, kehematan, kesejajaran, dan penekanan. Kalimat efektif sangat penting dalam tulisan ilmiah agar gagasan dapat dipahami secara tepat dan logis. Materi juga mencakup analisis kesalahan kalimat yang umum terjadi, seperti kalimat bertele-tele, struktur tidak jelas, dan penggunaan konjungsi yang tidak tepat. Mahasiswa dilatih merevisi kalimat agar sesuai dengan kaidah akademik."
+      },
+      {
+        number: 7,
+        title: "UJIAN TENGAH SEMESTER (UTS)",
+        description: "UTS dilaksanakan sebagai bentuk evaluasi terhadap penguasaan materi pertemuan 1–6. Ujian ini bertujuan mengukur pemahaman konseptual dan kemampuan aplikatif mahasiswa dalam menggunakan bahasa Indonesia secara akademik. Penilaian menekankan kemampuan menganalisis, memperbaiki, dan menyusun teks ilmiah sederhana. UTS menjadi tolok ukur kesiapan mahasiswa untuk memasuki materi penulisan karya ilmiah yang lebih kompleks pada paruh semester berikutnya."
+      },
+      {
+        number: 8,
+        title: "Penulisan Esai Akademik Argumentatif",
+        description: "Pertemuan ini membahas esai akademik sebagai bentuk tulisan ilmiah yang menekankan argumentasi logis dan berbasis data. Mahasiswa mempelajari struktur esai yang meliputi pendahuluan, pembahasan, dan simpulan. Penekanan diberikan pada perumusan tesis, pengembangan argumen, dan penggunaan referensi secara kritis. Esai akademik dipahami sebagai sarana melatih kemampuan berpikir kritis dan menulis secara sistematis."
+      },
+      {
+        number: 9,
+        title: "Jenis, Struktur, dan Sistematika Karya Ilmiah",
+        description: "Pada pertemuan ini mahasiswa mempelajari berbagai jenis karya ilmiah, seperti makalah, artikel ilmiah, laporan penelitian, dan proposal. Setiap jenis karya ilmiah memiliki tujuan, struktur, dan karakteristik yang berbeda. Materi ini membahas secara rinci fungsi setiap bagian karya ilmiah, mulai dari pendahuluan hingga simpulan. Mahasiswa diarahkan untuk memahami sistematika penulisan yang baku dan sesuai standar akademik."
+      },
+      {
+        number: 10,
+        title: "Teknik Pengutipan dan Parafrasa",
+        description: "Pengutipan merupakan bagian penting dalam penulisan ilmiah untuk mendukung argumen dan menunjukkan keterkaitan dengan penelitian sebelumnya. Pertemuan ini membahas kutipan langsung, kutipan tidak langsung, dan teknik parafrasa yang benar. Mahasiswa dilatih mengintegrasikan sumber pustaka ke dalam tulisan secara etis dan proporsional, sehingga terhindar dari praktik plagiarisme."
+      },
+      {
+        number: 11,
+        title: "Penulisan Daftar Pustaka dan Sitasi Akademik",
+        description: "Pada pertemuan ini mahasiswa mempelajari teknik penulisan daftar pustaka sebagai bentuk pertanggungjawaban akademik. Materi mencakup penulisan sumber dari buku, jurnal, dan sumber daring dengan format yang konsisten. Daftar pustaka dipahami sebagai bagian integral dari karya ilmiah yang menunjukkan kedalaman kajian dan kejujuran akademik penulis."
+      },
+      {
+        number: 12,
+        title: "Penyuntingan Bahasa dan Revisi Karya Ilmiah",
+        description: "Pertemuan ini membahas penyuntingan sebagai tahap akhir dalam proses penulisan ilmiah. Mahasiswa mempelajari teknik menyunting ejaan, diksi, struktur kalimat, dan alur logika tulisan. Penyuntingan tidak hanya bertujuan memperbaiki kesalahan bahasa, tetapi juga meningkatkan kualitas substansi tulisan agar lebih sistematis dan argumentatif."
+      },
+      {
+        number: 13,
+        title: "Presentasi Ilmiah dan Komunikasi Akademik",
+        description: "Presentasi ilmiah merupakan bentuk komunikasi akademik lisan yang menuntut kejelasan, ketepatan bahasa, dan penguasaan materi. Pertemuan ini membahas teknik menyusun bahan presentasi, penggunaan bahasa formal lisan, serta strategi penyampaian gagasan secara runtut dan persuasif. Mahasiswa diarahkan untuk mampu menyampaikan hasil kajian secara profesional dalam forum akademik."
+      },
+      {
+        number: 14,
+        title: "UJIAN AKHIR SEMESTER (UAS)",
+        description: "UAS merupakan evaluasi akhir yang bersifat komprehensif dan integratif. Ujian ini mengukur kemampuan mahasiswa dalam mengaplikasikan seluruh materi perkuliahan, mulai dari kaidah kebahasaan hingga penulisan dan penyajian karya ilmiah. Bentuk evaluasi dapat berupa penulisan karya ilmiah mini, analisis teks akademik, atau ujian esai mendalam. UAS menekankan integritas akademik, ketepatan bahasa, dan kedalaman analisis."
+      }
+    ];
+
+    function renderMeetings() {
+      const grid = document.getElementById('meetingGrid');
+      grid.innerHTML = '';
+      
+      meetings.forEach(meeting => {
+        const card = document.createElement('div');
+        card.className = 'meeting-card';
+        const cardBg = window.elementSdk?.config?.card_background || defaultConfig.card_background;
+        const textPrimary = window.elementSdk?.config?.text_primary || defaultConfig.text_primary;
+        const gradientStart = window.elementSdk?.config?.gradient_start || defaultConfig.gradient_start;
+        
+        card.style.backgroundColor = cardBg;
+        card.style.color = textPrimary;
+        card.onclick = () => openModal(meeting);
+        
+        card.innerHTML = `
+          <div class="meeting-number-badge" style="background: linear-gradient(135deg, ${gradientStart}55 0%, ${textPrimary}33 100%); color: ${textPrimary};">
+            ${meeting.number}
+          </div>
+          <h3 class="meeting-title" style="color: ${textPrimary};">${meeting.title}</h3>
+          <div class="meeting-arrow" style="background: ${textPrimary}22; color: ${textPrimary};">→</div>
+        `;
+        
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(meeting) {
+      const modal = document.getElementById('modalOverlay');
+      const modalContent = document.getElementById('modalContent');
+      const modalBadge = document.getElementById('modalBadge');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      
+      const cardBg = window.elementSdk?.config?.card_background || defaultConfig.card_background;
+      const textPrimary = window.elementSdk?.config?.text_primary || defaultConfig.text_primary;
+      const textSecondary = window.elementSdk?.config?.text_secondary || defaultConfig.text_secondary;
+      const gradientStart = window.elementSdk?.config?.gradient_start || defaultConfig.gradient_start;
+      
+      modalContent.style.backgroundColor = cardBg;
+      modalContent.style.color = textPrimary;
+      
+      modalBadge.textContent = `Pertemuan ${meeting.number}`;
+      modalBadge.style.background = `linear-gradient(135deg, ${gradientStart}55 0%, ${textPrimary}22 100%)`;
+      modalBadge.style.color = textPrimary;
+      
+      modalTitle.textContent = meeting.title;
+      modalTitle.style.color = textPrimary;
+      
+      let bodyHTML = `
+        <div class="modal-section">
+          <p class="modal-description" style="color: ${textSecondary};">
+            ${meeting.description}
+          </p>
+        </div>
+      `;
+      
+      modalBody.innerHTML = bodyHTML;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modalOverlay');
+      modal.classList.remove('active');
+    }
+
+    document.getElementById('modalClose').onclick = closeModal;
+    document.getElementById('modalOverlay').onclick = (e) => {
+      if (e.target.id === 'modalOverlay') {
+        closeModal();
+      }
+    };
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+      const fontFamily = `${customFont}, ${baseFontStack}`;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = fontFamily;
+      
+      const gradientBg = document.getElementById('gradientBg');
+      const gradientStart = config.gradient_start || defaultConfig.gradient_start;
+      const gradientEnd = config.gradient_end || defaultConfig.gradient_end;
+      gradientBg.style.background = `linear-gradient(-45deg, ${gradientStart} 0%, ${gradientEnd} 25%, #2563EB 50%, #3B82F6 75%, #60A5FA 100%)`;
+      
+      const textPrimary = config.text_primary || defaultConfig.text_primary;
+      const textSecondary = config.text_secondary || defaultConfig.text_secondary;
+      const cardBg = config.card_background || defaultConfig.card_background;
+      
+      const heroBadge = document.getElementById('heroBadge');
+      heroBadge.style.backgroundColor = `${textPrimary}22`;
+      heroBadge.style.color = textPrimary;
+      heroBadge.style.fontSize = `${baseSize * 0.875}px`;
+      
+      const heroTitle = document.getElementById('heroTitle');
+      heroTitle.textContent = config.course_title || defaultConfig.course_title;
+      heroTitle.style.color = textPrimary;
+      heroTitle.style.fontSize = `${baseSize * 4}px`;
+      
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      heroSubtitle.textContent = config.course_subtitle || defaultConfig.course_subtitle;
+      heroSubtitle.style.color = textSecondary;
+      heroSubtitle.style.fontSize = `${baseSize * 1.5}px`;
+      
+      const welcomeCard = document.getElementById('welcomeCard');
+      welcomeCard.style.backgroundColor = cardBg;
+      welcomeCard.style.color = textPrimary;
+      
+      const welcomeTitle = document.getElementById('welcomeTitle');
+      welcomeTitle.textContent = config.welcome_title || defaultConfig.welcome_title;
+      welcomeTitle.style.color = textPrimary;
+      welcomeTitle.style.fontSize = `${baseSize * 2}px`;
+      
+      const welcomeText = document.getElementById('welcomeText');
+      welcomeText.textContent = config.welcome_text || defaultConfig.welcome_text;
+      welcomeText.style.fontSize = `${baseSize * 1.125}px`;
+      welcomeText.style.color = textSecondary;
+      
+      const sectionTitle = document.getElementById('sectionTitle');
+      sectionTitle.style.color = textPrimary;
+      sectionTitle.style.fontSize = `${baseSize * 2.5}px`;
+      
+      const sectionSubtitle = document.getElementById('sectionSubtitle');
+      sectionSubtitle.style.color = textSecondary;
+      sectionSubtitle.style.fontSize = `${baseSize * 1.125}px`;
+      
+      const modalClose = document.getElementById('modalClose');
+      modalClose.style.backgroundColor = `${textPrimary}22`;
+      modalClose.style.color = textPrimary;
+      
+      const footerText = document.getElementById('footerText');
+      footerText.style.color = textSecondary;
+      footerText.style.fontSize = `${baseSize}px`;
+      
+      renderMeetings();
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.gradient_start || defaultConfig.gradient_start,
+              set: (value) => {
+                config.gradient_start = value;
+                window.elementSdk.setConfig({ gradient_start: value });
+              }
+            },
+            {
+              get: () => config.gradient_end || defaultConfig.gradient_end,
+              set: (value) => {
+                config.gradient_end = value;
+                window.elementSdk.setConfig({ gradient_end: value });
+              }
+            },
+            {
+              get: () => config.card_background || defaultConfig.card_background,
+              set: (value) => {
+                config.card_background = value;
+                window.elementSdk.setConfig({ card_background: value });
+              }
+            },
+            {
+              get: () => config.text_primary || defaultConfig.text_primary,
+              set: (value) => {
+                config.text_primary = value;
+                window.elementSdk.setConfig({ text_primary: value });
+              }
+            },
+            {
+              get: () => config.text_secondary || defaultConfig.text_secondary,
+              set: (value) => {
+                config.text_secondary = value;
+                window.elementSdk.setConfig({ text_secondary: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["course_title", config.course_title || defaultConfig.course_title],
+          ["course_subtitle", config.course_subtitle || defaultConfig.course_subtitle],
+          ["welcome_title", config.welcome_title || defaultConfig.welcome_title],
+          ["welcome_text", config.welcome_text || defaultConfig.welcome_text]
+        ])
+      });
+    }
+
+    renderMeetings();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b60045a34e1e791',t:'MTc2NzA4MTc2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
